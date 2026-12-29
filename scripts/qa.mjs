@@ -86,14 +86,12 @@ for (const width of widths) {
 }
 
 const reviewShots = [
-  ["polish_home_desktop", "/", 1440, 900],
-  ["polish_home_mobile", "/", 390, 844],
-  ["polish_collections_desktop", "/collections/", 1440, 900],
-  ["polish_tapware_desktop", "/collections/tapware-and-mixers/", 1440, 900],
-  ["polish_vanities_desktop", "/collections/vanities/", 1440, 900],
-  ["polish_finishes_desktop", "/finishes/", 1440, 900],
-  ["polish_showroom_desktop", "/showroom/", 1440, 900],
-  ["polish_showroom_mobile", "/showroom/", 390, 844],
+  ["v3_home_desktop", "/", 1440, 900],
+  ["v3_home_mobile", "/", 390, 844],
+  ["v3_collections_desktop", "/collections/", 1440, 900],
+  ["v3_tapware_desktop", "/collections/tapware-and-mixers/", 1440, 900],
+  ["v3_vanities_desktop", "/collections/vanities/", 1440, 900],
+  ["v3_finishes_desktop", "/finishes/", 1440, 900],
 ];
 for (const [name, route, width, height] of reviewShots) {
   await page.setViewportSize({ width, height });
@@ -119,6 +117,11 @@ await page.keyboard.press("Tab");
 
 await page.goto(base + "/collections/tapware-and-mixers/", { waitUntil: "networkidle" });
 await page.locator(".card-add").first().getByRole("button", { name: "+ Add to schedule" }).click();
+await page.goto(base + "/collections/#kitchen", { waitUntil: "networkidle" });
+const kitchenVisible = await page.locator(".range-list li:not([hidden])").count();
+const bathroomHidden = await page.locator('.range-list a[data-rooms="bathroom"]').first().evaluate((node) => node.closest("li").hidden);
+report.checks.push(`kitchen filter visible rows: ${kitchenVisible}, bathroom hidden: ${bathroomHidden}`);
+await page.goto(base + "/collections/tapware-and-mixers/", { waitUntil: "networkidle" });
 const cardCount = await page.locator("[data-schedule-count]").first().textContent();
 report.checks.push(`card add updates counter: ${cardCount}`);
 await page.getByRole("button", { name: "Add to fixture schedule" }).click();

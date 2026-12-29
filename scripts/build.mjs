@@ -72,18 +72,11 @@ function defaultRoom(item) {
   return "Other";
 }
 
-function cardAddForm({ range, room, id }) {
+function cardAddForm({ range, room }) {
   return `<form class="card-add js-only" data-add-schedule data-kind="range" data-range="${esc(range)}">
-      <label class="visually-hidden" for="card-room-${esc(id)}">Room for ${esc(images[id]?.caption || range)}</label>
-      <select id="card-room-${esc(id)}" name="room" required>
-        ${rooms
-          .map(
-            (entry) =>
-              `<option value="${esc(entry)}"${entry === room ? " selected" : ""}>${esc(entry)}</option>`
-          )
-          .join("")}
-      </select>
-      <button class="btn btn-quiet" type="submit">+ Add to schedule</button>
+      <input type="hidden" name="room" value="${esc(room)}">
+      <input type="hidden" name="quantity" value="1">
+      <button class="text-add" type="submit">+ Add to schedule</button>
       <p class="muted" data-add-status role="status"></p>
     </form>`;
 }
@@ -101,7 +94,7 @@ function figure(id, options = {}) {
           : `plate${cutout}`;
   const add =
     options.range
-      ? cardAddForm({ range: options.range, room: options.room || "Main bathroom", id })
+      ? cardAddForm({ range: options.range, room: options.room || "Other" })
       : "";
   return `<figure class="product-card ${options.figureClass || ""}">
     <div class="${roleClass}">${picture(id, options)}</div>
@@ -112,15 +105,17 @@ function figure(id, options = {}) {
   </figure>`;
 }
 
-function finishMedia(item) {
-  if (item.preview) {
-    return `<span class="finish-media">${picture(item.preview, { sizes: "160px", className: images[item.preview]?.cutout ? "cutout" : "" })}</span>`;
-  }
-  return `<span class="finish-media finish-media-text"><span>Showroom finish</span></span>`;
+function finishPanel(item) {
+  const dark = item.slug === "gunmetal" || item.slug === "matte-black";
+  return `<span class="finish-panel finish-panel-${item.slug}${dark ? " finish-panel-dark" : ""}"><span class="finish-panel-name">${esc(item.name)}</span></span>`;
 }
 
 function finishRow(item) {
-  return `<li><a class="finish-row" href="/finishes/${item.slug}/">${finishMedia(item)}<span><span class="item-title">${esc(item.name)}</span><span class="item-copy">${esc(item.summary)}</span><span class="indicative">Indicative tone. See the finish in the showroom.</span><span class="finish-browse">Browse ${esc(item.name)} range →</span></span></a></li>`;
+  return `<li><a class="finish-row" href="/finishes/${item.slug}/">${finishPanel(item)}<span><span class="item-copy">${esc(item.summary)}</span><span class="finish-browse">Browse ${esc(item.name)} range →</span></span></a></li>`;
+}
+
+function finishNote() {
+  return `<p class="indicative finish-note">Indicative tones. See finishes in the showroom.</p>`;
 }
 
 function rangeThumb(item) {
@@ -379,7 +374,7 @@ function addForm({ kind, range, finish, heading = "Add to fixture schedule" }) {
     <button class="btn" type="submit">${button}</button>
     <p class="muted" data-add-status role="status"></p>
   </form>
-  <p class="no-js-only noscript-panel">To add this to a fixture list, call ${business.phoneDisplay} and discuss the rooms and finishes with the showroom.</p>`;
+  <p class="no-js-only noscript-panel">To add this to a fixture list, discuss the rooms and finishes with the showroom.</p>`;
 }
 
 function answersBlock(keys) {
@@ -439,6 +434,7 @@ function homePage() {
         <ul class="finish-list">${finishes
           .map((item) => finishRow(item))
           .join("")}</ul>
+        ${finishNote()}
         <p><a href="/finishes/">View the finish library</a></p>
       </div>
     </section>
@@ -485,34 +481,23 @@ function homePage() {
 }
 
 function collectionsIndex() {
-  const roomSection = (id, title) => {
-    const links = collections
-      .filter((item) => item.rooms.includes(id))
-      .map((item) => `<li><a href="/collections/${item.slug}/">${esc(item.name)}</a></li>`)
-      .join("");
-    return `<section class="room-block" id="${id}"><h2>${title}</h2><ul>${links}</ul></section>`;
-  };
   const body = `
     <section class="page-hero">
       <div class="wrap">
         ${crumbs([{ href: "/", label: "Home" }, { label: "Collections" }])}
         <h1>Collections</h1>
         <p class="lede">Explore individual fittings or put together a room-by-room fixture list for your renovation or build.</p>
-        <nav class="room-jumps" aria-label="Browse by space">
-          <a href="#bathroom">Bathroom</a>
-          <a href="#kitchen">Kitchen</a>
-          <a href="#laundry">Laundry</a>
+        <nav class="room-jumps" aria-label="Browse by space" data-room-filters>
+          <a href="#bathroom" id="bathroom">Bathroom</a>
+          <a href="#kitchen" id="kitchen">Kitchen</a>
+          <a href="#laundry" id="laundry">Laundry</a>
         </nav>
+        <p class="muted no-js-only">Bathroom, kitchen and laundry ranges are all listed below. Each collection page names the rooms it suits.</p>
       </div>
     </section>
     <section class="section-tight">
       <div class="wrap">
         ${rangeIndex(collections, { preview: true })}
-        <div class="room-index">
-          ${roomSection("bathroom", "Bathroom")}
-          ${roomSection("kitchen", "Kitchen")}
-          ${roomSection("laundry", "Laundry")}
-        </div>
       </div>
     </section>
   `;
@@ -541,12 +526,11 @@ function collectionPage(item) {
           })
         )
         .join("")}</div>`
-    : `<div class="showroom-index">
+    : `<div class="range-index-plain">
         <p class="showroom-index-label">Available in the showroom</p>
         <ul class="range-contents">${(item.contents || [item.name])
           .map((entry) => `<li>${esc(entry)}</li>`)
           .join("")}</ul>
-        <p>This range can be viewed in the Epping showroom. Call <a href="tel:${business.phoneTel}">${business.phoneDisplay}</a> to discuss the pieces for your project.</p>
       </div>`;
   const finishLinks = item.finishes.length
     ? `<p>Related finishes: ${item.finishes
@@ -555,7 +539,7 @@ function collectionPage(item) {
           return `<a href="/finishes/${finish.slug}/">${esc(finish.name)}</a>`;
         })
         .join(", ")}. Finish availability varies by product.</p>`
-    : `<p>Finish availability varies by product. Call ${business.phoneDisplay} to confirm.</p>`;
+    : `<p>Finish availability varies by product.</p>`;
   const related = item.related
     .map((slug) => {
       const relatedItem = collectionBySlug(slug);
@@ -566,7 +550,14 @@ function collectionPage(item) {
     item.note.startsWith("Finish availability varies")
       ? ""
       : `<div class="note"><p>${esc(item.note)}</p></div>`;
-  const body = `
+  const details = `
+          ${practicalNote}
+          ${finishLinks}
+          <h2>Related collections</h2>
+          <ul class="related-list">${related}</ul>
+          <p><a href="tel:${business.phoneTel}">${business.phoneDisplay}</a></p>`;
+  const body = item.images.length
+    ? `
     <section class="page-hero">
       <div class="wrap">
         ${crumbs([
@@ -584,11 +575,31 @@ function collectionPage(item) {
     <section class="section-tight">
       <div class="wrap split">
         <div>
-          ${practicalNote}
-          ${finishLinks}
-          <h2>Related collections</h2>
-          <ul class="related-list">${related}</ul>
-          <p>Call the Epping showroom on <a href="tel:${business.phoneTel}">${business.phoneDisplay}</a> to discuss this range. ${esc(business.appointment)}</p>
+          ${details}
+        </div>
+        <div>
+          ${addForm({ kind: "range", range: item.slug })}
+        </div>
+      </div>
+    </section>
+  `
+    : `
+    <section class="page-hero">
+      <div class="wrap">
+        ${crumbs([
+          { href: "/", label: "Home" },
+          { href: "/collections/", label: "Collections" },
+          { label: item.name },
+        ])}
+        <h1>${esc(item.h1)}</h1>
+      </div>
+    </section>
+    <section class="section-tight">
+      <div class="wrap split">
+        <div>
+          <p class="lede">${esc(item.intro)}</p>
+          ${photos}
+          ${details}
         </div>
         <div>
           ${addForm({ kind: "range", range: item.slug })}
@@ -623,6 +634,7 @@ function finishesIndex() {
     <section class="section-tight">
       <div class="wrap">
         <ul class="finish-list">${finishes.map((item) => finishRow(item)).join("")}</ul>
+        ${finishNote()}
       </div>
     </section>
     ${answersBlock(["finishes"])}

@@ -53,11 +53,9 @@
     <figcaption class="caption">
       <span class="product-name">Freestanding bath</span>
       <form class="card-add js-only" data-add-schedule data-kind="range" data-range="freestanding-baths">
-      <label class="visually-hidden" for="card-room-freestanding-bath">Room for Freestanding bath</label>
-      <select id="card-room-freestanding-bath" name="room" required>
-        <option value="Master ensuite">Master ensuite</option><option value="Main bathroom" selected>Main bathroom</option><option value="Powder room">Powder room</option><option value="Kitchen">Kitchen</option><option value="Laundry">Laundry</option><option value="Other">Other</option>
-      </select>
-      <button class="btn btn-quiet" type="submit">+ Add to schedule</button>
+      <input type="hidden" name="room" value="Main bathroom">
+      <input type="hidden" name="quantity" value="1">
+      <button class="text-add" type="submit">+ Add to schedule</button>
       <p class="muted" data-add-status role="status"></p>
     </form>
     </figcaption>
@@ -67,10 +65,11 @@
       <div class="wrap split">
         <div>
           
-          <p>Finish availability varies by product. Call 0433 300 390 to confirm.</p>
+          
+          <p>Finish availability varies by product.</p>
           <h2>Related collections</h2>
           <ul class="related-list"><li><a href="/collections/tapware-and-mixers/">Tapware and mixers</a></li><li><a href="/collections/showers-and-screens/">Showers and screens</a></li><li><a href="/collections/wastes-and-floor-grates/">Wastes and floor grates</a></li></ul>
-          <p>Call the Epping showroom on <a href="tel:+61433300390">0433 300 390</a> to discuss this range. Showroom visits and trade consultations by appointment. Call 0433 300 390.</p>
+          <p><a href="tel:+61433300390">0433 300 390</a></p>
         </div>
         <div>
           <form class="schedule-panel js-only" data-add-schedule data-kind="range" data-range="freestanding-baths" >
@@ -96,7 +95,7 @@
     <button class="btn" type="submit">Add to fixture schedule</button>
     <p class="muted" data-add-status role="status"></p>
   </form>
-  <p class="no-js-only noscript-panel">To add this to a fixture list, call 0433 300 390 and discuss the rooms and finishes with the showroom.</p>
+  <p class="no-js-only noscript-panel">To add this to a fixture list, discuss the rooms and finishes with the showroom.</p>
         </div>
       </div>
     </section>

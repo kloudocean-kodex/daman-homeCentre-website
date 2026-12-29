@@ -651,6 +651,45 @@ function bindMenu() {
   });
 }
 
+function bindRoomFilters() {
+  const nav = $("[data-room-filters]");
+  const list = $("[data-range-index] .range-list") || $(".range-list");
+  if (!nav || !list) return;
+  const rooms = ["bathroom", "kitchen", "laundry"];
+  const apply = (room) => {
+    $all("li", list).forEach((item) => {
+      const link = item.querySelector("[data-rooms]");
+      const values = (link?.dataset.rooms || "").split(/\s+/);
+      item.hidden = Boolean(room) && !values.includes(room);
+    });
+    const firstVisible = $("li:not([hidden]) [data-preview]", list);
+    if (firstVisible) {
+      const key = firstVisible.dataset.preview || "none";
+      $all("[data-preview-frame]").forEach((frame) => {
+        frame.classList.toggle("is-active", frame.dataset.previewFrame === key);
+      });
+    }
+    $all("a", nav).forEach((link) => {
+      const active = room && link.getAttribute("href") === `#${room}`;
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  nav.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link) return;
+    const room = (link.getAttribute("href") || "").replace("#", "");
+    if (!rooms.includes(room)) return;
+    apply(room);
+  });
+  const initial = location.hash.replace("#", "");
+  if (rooms.includes(initial)) apply(initial);
+  window.addEventListener("hashchange", () => {
+    const room = location.hash.replace("#", "");
+    apply(rooms.includes(room) ? room : "");
+  });
+}
+
 function bindRangePreview() {
   const index = $("[data-range-index]");
   if (!index) return;
@@ -682,4 +721,5 @@ bindAddForms();
 bindPersonalFields();
 bindPlannerActions();
 bindRangePreview();
+bindRoomFilters();
 renderPlanner();
