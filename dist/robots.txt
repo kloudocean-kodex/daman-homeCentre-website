@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thedamanhomecentre.com.au/sitemap.xml
