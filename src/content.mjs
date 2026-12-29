@@ -60,86 +60,103 @@ export const images = {
     file: "matte-black-basin-mixer.jpg",
     alt: "Matte black basin mixer with a tall body and flat lever handle",
     caption: "Basin mixer",
+    cutout: true,
   },
   "black-stone-kitchen-sink": {
     file: "black-stone-kitchen-sink.jpg",
     alt: "Black stone kitchen sink with a single bowl and tap hole",
     caption: "Black stone kitchen sink",
+    cutout: true,
   },
   "brushed-gold-basin-mixer": {
     file: "brushed-gold-basin-mixer.jpg",
     alt: "Basin mixer with a rectangular spout and flat lever handle",
     caption: "Basin mixer",
+    cutout: true,
   },
   "brushed-gold-toilet-brush-holder": {
     file: "brushed-gold-toilet-brush-holder.jpg",
     alt: "Toilet brush holder with a gold-tone stem, shelf and frosted cup",
     caption: "Toilet brush holder",
+    cutout: true,
   },
   "gunmetal-tumbler-holder-small": {
     file: "gunmetal-tumbler-holder-small.jpg",
     alt: "Tumbler holder with a frosted cup on a wall shelf",
     caption: "Tumbler holder",
+    cutout: true,
   },
   "heated-towel-rail": {
     file: "heated-towel-rail.jpg",
     alt: "Heated towel rail with horizontal bars and a small control panel",
     caption: "Heated towel rail",
+    cutout: true,
   },
   "fluted-basin": {
     file: "fluted-basin.jpg",
     alt: "White rectangular basin with fluted sides on a stone benchtop",
     caption: "Fluted basin",
+    cutout: false,
   },
   "oval-led-mirror": {
     file: "oval-led-mirror.jpg",
     alt: "Oval LED mirror with touch controls, reflecting a bathroom wall",
     caption: "Oval LED mirror",
+    cutout: false,
   },
   "matte-black-shower-rail": {
     file: "matte-black-shower-rail.jpg",
     alt: "Matte black shower rail with overhead rose, hand shower and hose",
     caption: "Shower rail",
+    cutout: true,
   },
   "frameless-shower-screen-small": {
     file: "frameless-shower-screen-small.jpg",
     alt: "Frameless glass shower screen with metal hinges and a handle",
     caption: "Frameless shower screen",
+    cutout: true,
   },
   "pull-out-kitchen-mixer": {
     file: "pull-out-kitchen-mixer.jpg",
     alt: "Pull-out kitchen mixer with a high curved spout and lever handle",
     caption: "Pull-out kitchen mixer",
+    cutout: true,
   },
   "stainless-steel-sink": {
     file: "stainless-steel-sink.jpg",
     alt: "Stainless steel kitchen sink with a single bowl, viewed from above",
     caption: "Stainless steel sink",
+    cutout: true,
   },
   "double-bowl-butler-sink": {
     file: "double-bowl-butler-sink.jpg",
     alt: "White double-bowl butler sink with an apron front",
     caption: "Double-bowl butler sink",
+    cutout: true,
   },
   "laundry-tub": {
     file: "laundry-tub.jpg",
     alt: "Laundry tub with an integrated cabinet and tap",
     caption: "Laundry tub",
+    cutout: false,
   },
   "rimless-toilet-suite": {
     file: "rimless-toilet-suite.jpg",
     alt: "White rimless toilet suite with a closed seat and cistern",
     caption: "Rimless toilet suite",
+    cutout: true,
   },
   "freestanding-bath": {
     file: "freestanding-bath.jpg",
     alt: "White freestanding bath with softly curved sides",
     caption: "Freestanding bath",
+    cutout: true,
   },
   "accessible-grab-bar": {
     file: "accessible-grab-bar.jpg",
     alt: "Stainless steel grab bar with angled ends and wall mounts",
     caption: "Grab bar",
+    cutout: true,
   },
 };
 
@@ -158,6 +175,7 @@ export const finishes = [
       { text: "Basin mixers", href: "/collections/tapware-and-mixers/" },
     ],
     images: ["brushed-gold-toilet-brush-holder"],
+    preview: "brushed-gold-toilet-brush-holder",
     title: "Brushed Gold Finish | The Daman Home Centre",
     description:
       "Coordinate bathroom pieces in Brushed Gold at The Daman Home Centre in Epping. Availability varies by product. Call 0433 300 390 to confirm.",
@@ -211,6 +229,7 @@ export const finishes = [
       { text: "Shower rail", href: "/collections/showers-and-screens/" },
     ],
     images: ["matte-black-basin-mixer", "matte-black-shower-rail"],
+    preview: "matte-black-basin-mixer",
     title: "Matte Black Finish | The Daman Home Centre",
     description:
       "Coordinate selected mixers, showers and accessories in Matte Black at The Daman Home Centre in Epping. Availability varies by product.",
@@ -244,6 +263,7 @@ export const collections = [
     intro:
       "This range includes bathroom accessories such as baskets, shaving mirrors and shelves, together with heated towel rails. Chrome, Matte Black, Brushed Gold and Gunmetal accessory series are described in the catalogue.",
     note: "Finish availability varies by product. Call 0433 300 390 to confirm.",
+    thumb: "heated-towel-rail",
     images: [
       { id: "heated-towel-rail", role: "lead" },
       { id: "brushed-gold-toilet-brush-holder", role: "support" },
@@ -264,6 +284,7 @@ export const collections = [
     intro:
       "This range covers wastes and floor grates. Use the fixture schedule to note the rooms you are planning, then call the showroom to discuss the pieces that suit the project.",
     note: "Finish availability varies by product. Call 0433 300 390 to confirm.",
+    thumb: null,
     images: [],
     contents: ["Wastes", "Floor grates"],
     finishes: [],
@@ -285,6 +306,7 @@ export const collections = [
     intro:
       "This range includes ceramic basins, including a fluted basin. Check each basin individually before the benchtop is cut.",
     note: "Check each basin individually before the benchtop is cut.",
+    thumb: "fluted-basin",
     images: [{ id: "fluted-basin", role: "modest" }],
     finishes: [],
     related: ["vanities", "tapware-and-mixers", "mirrors"],
@@ -301,6 +323,7 @@ export const collections = [
     intro:
       "This range includes LED mirrors, architectural mirrors and bevel-edge mirrors.",
     note: "Finish availability varies by product. Call 0433 300 390 to confirm.",
+    thumb: "oval-led-mirror",
     images: [{ id: "oval-led-mirror", role: "modest" }],
     finishes: [],
     related: ["vanities", "basins", "bathroom-accessories"],
@@ -317,6 +340,7 @@ export const collections = [
     intro:
       "This range includes basin mixers, kitchen mixers and tap sets, including pull-out kitchen mixers.",
     note: "Finish availability varies by product. Call 0433 300 390 to confirm.",
+    thumb: "matte-black-basin-mixer",
     images: [
       { id: "matte-black-basin-mixer", role: "lead" },
       { id: "brushed-gold-basin-mixer", role: "support" },
@@ -337,6 +361,7 @@ export const collections = [
     intro:
       "This range includes showers and shower screens. Shower heads and arms may be purchased separately. Frameless shower screens with 10 mm toughened glass are described in the catalogue.",
     note: "Shower heads and arms may be purchased separately.",
+    thumb: "matte-black-shower-rail",
     images: [
       { id: "matte-black-shower-rail", role: "lead" },
       { id: "frameless-shower-screen-small", role: "small" },
@@ -357,6 +382,7 @@ export const collections = [
     intro:
       "This range includes kitchen sinks, including handmade Grade 304 stainless steel sinks, black stone sinks, porcelain and double-bowl butler sinks, and laundry tubs.",
     note: "Finish availability varies by product. Call 0433 300 390 to confirm.",
+    thumb: "black-stone-kitchen-sink",
     images: [
       { id: "black-stone-kitchen-sink", role: "lead" },
       { id: "stainless-steel-sink", role: "support" },
@@ -378,6 +404,7 @@ export const collections = [
     intro:
       "This range includes vanities, including a curved fluted vanity, shaving cabinets and tall boys.",
     note: "Finish availability varies by product. Call 0433 300 390 to confirm.",
+    thumb: null,
     images: [],
     contents: ["Vanities", "Shaving cabinets", "Tall boys"],
     finishes: [],
@@ -395,6 +422,7 @@ export const collections = [
     intro:
       "This range includes toilets, including a rimless toilet suite, in-wall cisterns and bidets. Some suites are available for S-trap or P-trap installation. Confirm the configuration when specifying.",
     note: "Some suites are available for S-trap or P-trap installation. Confirm the configuration when specifying.",
+    thumb: "rimless-toilet-suite",
     images: [{ id: "rimless-toilet-suite", role: "lead" }],
     finishes: [],
     related: ["wastes-and-floor-grates", "bathroom-accessories", "accessible-care"],
@@ -410,6 +438,7 @@ export const collections = [
     short: "Freestanding baths and bath spouts.",
     intro: "This range includes freestanding baths and bath spouts.",
     note: "Finish availability varies by product. Call 0433 300 390 to confirm.",
+    thumb: "freestanding-bath",
     images: [{ id: "freestanding-bath", role: "lead" }],
     finishes: [],
     related: ["tapware-and-mixers", "showers-and-screens", "wastes-and-floor-grates"],
@@ -425,6 +454,7 @@ export const collections = [
     short: "Accessible grab bars and shower seats.",
     intro: "This range includes accessible grab bars and shower seats.",
     note: "Ask the showroom about product specifications and warranty information.",
+    thumb: "accessible-grab-bar",
     images: [{ id: "accessible-grab-bar", role: "lead" }],
     finishes: [],
     related: ["showers-and-screens", "toilets", "bathroom-accessories"],

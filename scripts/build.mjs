@@ -14,7 +14,6 @@ import {
   answers,
   rooms,
   roles,
-  nearbySuburbs,
   publicRoutes,
   collectionBySlug,
   finishBySlug,
@@ -64,20 +63,99 @@ function picture(id, { eager = false, sizes = "(min-width: 1024px) 40vw, 90vw", 
   return `<img class="${className}" src="/assets/products/${id}-${largest}.webp" srcset="${srcset}" sizes="${sizes}" width="${meta.width}" height="${meta.height}" alt="${esc(image.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 }
 
+function defaultRoom(item) {
+  if (item?.rooms?.includes("kitchen") && !item.rooms.includes("bathroom")) return "Kitchen";
+  if (item?.rooms?.includes("laundry") && item.rooms.length === 1) return "Laundry";
+  if (item?.rooms?.includes("bathroom")) return "Main bathroom";
+  if (item?.rooms?.includes("kitchen")) return "Kitchen";
+  if (item?.rooms?.includes("laundry")) return "Laundry";
+  return "Other";
+}
+
+function cardAddForm({ range, room, id }) {
+  return `<form class="card-add js-only" data-add-schedule data-kind="range" data-range="${esc(range)}">
+      <label class="visually-hidden" for="card-room-${esc(id)}">Room for ${esc(images[id]?.caption || range)}</label>
+      <select id="card-room-${esc(id)}" name="room" required>
+        ${rooms
+          .map(
+            (entry) =>
+              `<option value="${esc(entry)}"${entry === room ? " selected" : ""}>${esc(entry)}</option>`
+          )
+          .join("")}
+      </select>
+      <button class="btn btn-quiet" type="submit">+ Add to schedule</button>
+      <p class="muted" data-add-status role="status"></p>
+    </form>`;
+}
+
 function figure(id, options = {}) {
   const image = images[id];
+  const cutout = image?.cutout ? " plate-cutout" : " plate-scene";
   const roleClass =
     options.role === "small"
-      ? "plate small-plate"
+      ? `plate small-plate${cutout}`
       : options.role === "modest"
-        ? "plate modest-plate"
+        ? `plate modest-plate${cutout}`
         : options.role === "lead"
-          ? "plate plate-lead"
-          : "plate";
-  return `<figure class="${options.figureClass || ""}">
+          ? `plate plate-lead${cutout}`
+          : `plate${cutout}`;
+  const add =
+    options.range
+      ? cardAddForm({ range: options.range, room: options.room || "Main bathroom", id })
+      : "";
+  return `<figure class="product-card ${options.figureClass || ""}">
     <div class="${roleClass}">${picture(id, options)}</div>
-    <figcaption class="caption">${esc(image.caption)}</figcaption>
+    <figcaption class="caption">
+      <span class="product-name">${esc(image.caption)}</span>
+      ${add}
+    </figcaption>
   </figure>`;
+}
+
+function finishMedia(item) {
+  if (item.preview) {
+    return `<span class="finish-media">${picture(item.preview, { sizes: "160px", className: images[item.preview]?.cutout ? "cutout" : "" })}</span>`;
+  }
+  return `<span class="finish-media finish-media-text"><span>Showroom finish</span></span>`;
+}
+
+function finishRow(item) {
+  return `<li><a class="finish-row" href="/finishes/${item.slug}/">${finishMedia(item)}<span><span class="item-title">${esc(item.name)}</span><span class="item-copy">${esc(item.summary)}</span><span class="indicative">Indicative tone. See the finish in the showroom.</span><span class="finish-browse">Browse ${esc(item.name)} range →</span></span></a></li>`;
+}
+
+function rangeThumb(item) {
+  if (!item.thumb) {
+    return `<span class="range-thumb range-thumb-text" aria-hidden="true">${esc(item.name.slice(0, 1))}</span>`;
+  }
+  return `<span class="range-thumb">${picture(item.thumb, { sizes: "56px", className: images[item.thumb]?.cutout ? "cutout" : "" })}</span>`;
+}
+
+function rangeIndex(items, { preview = false } = {}) {
+  const rows = items
+    .map((item) => {
+      const previewAttr = item.thumb ? ` data-preview="${esc(item.thumb)}"` : ` data-preview="none" data-preview-label="${esc(item.name)}"`;
+      return `<li><a href="/collections/${item.slug}/"${preview ? previewAttr : ""} data-rooms="${esc(item.rooms.join(" "))}">
+        ${rangeThumb(item)}
+        <span class="range-copy"><span class="item-title">${esc(item.name)}</span><span class="item-copy">${esc(item.short)}</span></span>
+        <span class="row-arrow" aria-hidden="true">→</span>
+      </a></li>`;
+    })
+    .join("");
+  if (!preview) return `<ul class="range-list">${rows}</ul>`;
+  const frames = items
+    .filter((item) => item.thumb)
+    .map(
+      (item, index) =>
+        `<div class="range-preview-frame${index === 0 ? " is-active" : ""}" data-preview-frame="${esc(item.thumb)}">${figure(item.thumb, { role: "lead", sizes: "(min-width: 1024px) 28vw, 90vw" })}</div>`
+    )
+    .join("");
+  return `<div class="range-index" data-range-index>
+    <ul class="range-list">${rows}</ul>
+    <div class="range-preview" aria-hidden="true">
+      ${frames}
+      <div class="range-preview-frame range-preview-empty" data-preview-frame="none"><p>Available in the showroom</p></div>
+    </div>
+  </div>`;
 }
 
 function header(current) {
@@ -321,11 +399,6 @@ function answersBlock(keys) {
 }
 
 function homePage() {
-  const rangeItems = collections
-    .map(
-      (item) => `<li><a href="/collections/${item.slug}/"><span class="item-title">${esc(item.name)}</span><span class="item-copy">${esc(item.short)}</span></a></li>`
-    )
-    .join("");
   const body = `
     <section class="hero">
       <div class="wrap hero-grid">
@@ -333,23 +406,22 @@ function homePage() {
           <h1>Bathware and tapware, thoughtfully coordinated.</h1>
           <p>The Daman Home Centre supplies bathware, tapware, kitchen and laundry hardware from its showroom in Epping, Victoria.</p>
           <div class="hero-actions">
-            <a class="btn btn-on-dark" href="/collections/">Explore the ranges</a>
+            <a class="btn" href="/collections/">Explore the ranges</a>
             <a class="btn btn-secondary" href="/contact/">Plan your fixtures</a>
           </div>
         </div>
         <div class="hero-media">
-          ${figure("matte-black-basin-mixer", { eager: true, role: "lead", sizes: "(min-width: 1024px) 42vw, 90vw" })}
-          <div class="plate-support">${figure("black-stone-kitchen-sink", { role: "support", sizes: "(min-width: 1024px) 22vw, 40vw" })}</div>
+          ${figure("matte-black-basin-mixer", { eager: true, role: "lead", sizes: "(min-width: 1024px) 42vw, 90vw", figureClass: "hero-product" })}
         </div>
       </div>
     </section>
     <section class="section">
       <div class="wrap">
         <h2>Explore by space</h2>
-        <ul class="space-index">
-          <li><a href="/collections/#bathroom"><span class="item-title">Bathroom</span><span class="item-copy">Basins, tapware, showers, vanities and the fittings that complete a wet area.</span></a></li>
-          <li><a href="/collections/#kitchen"><span class="item-title">Kitchen</span><span class="item-copy">Kitchen sinks and the mixers that sit with them.</span></a></li>
-          <li><a href="/collections/#laundry"><span class="item-title">Laundry</span><span class="item-copy">Laundry tubs, tapware and wastes for the laundry.</span></a></li>
+        <ul class="space-cards">
+          <li><a href="/collections/#bathroom"><span class="space-photo plate plate-cutout">${picture("matte-black-basin-mixer", { sizes: "(min-width: 768px) 28vw, 90vw" })}</span><span class="item-title">Bathroom</span><span class="item-copy">Basins, tapware, showers, vanities and related bathroom fittings.</span></a></li>
+          <li><a href="/collections/#kitchen"><span class="space-photo plate plate-cutout">${picture("black-stone-kitchen-sink", { sizes: "(min-width: 768px) 28vw, 90vw" })}</span><span class="item-title">Kitchen</span><span class="item-copy">Kitchen sinks and pull-out kitchen mixers.</span></a></li>
+          <li><a href="/collections/#laundry"><span class="space-photo plate plate-scene">${picture("laundry-tub", { sizes: "(min-width: 768px) 28vw, 90vw" })}</span><span class="item-title">Laundry</span><span class="item-copy">Laundry tubs, tapware and wastes for the laundry.</span></a></li>
         </ul>
       </div>
     </section>
@@ -357,7 +429,7 @@ function homePage() {
       <div class="wrap">
         <h2>The ranges</h2>
         <p class="lede measure">Eleven collections covering bathware, tapware, kitchen and laundry hardware.</p>
-        <ul class="range-list">${rangeItems}</ul>
+        ${rangeIndex(collections, { preview: true })}
       </div>
     </section>
     <section class="section band-dark">
@@ -365,9 +437,7 @@ function homePage() {
         <h2>Coordinated finishes</h2>
         <p class="measure">Choose a finish as a starting point, then coordinate the pieces for your space. Availability varies by product.</p>
         <ul class="finish-list">${finishes
-          .map(
-            (item) => `<li><a class="finish-row" href="/finishes/${item.slug}/"><span class="swatch swatch-${item.slug}" aria-hidden="true"></span><span><span class="item-title">${esc(item.name)}</span><span class="indicative">Indicative tone. See the finish in the showroom.</span></span></a></li>`
-          )
+          .map((item) => finishRow(item))
           .join("")}</ul>
         <p><a href="/finishes/">View the finish library</a></p>
       </div>
@@ -391,10 +461,9 @@ function homePage() {
         <div>
           <h2>Visit the Epping showroom</h2>
           <p>${esc(business.addressLine)}</p>
-          <p><a href="tel:${business.phoneTel}">${business.phoneDisplay}</a></p>
           <p>${esc(business.appointment)}</p>
           <div class="action-row">
-            <a class="btn" href="/showroom/">Showroom details</a>
+            <a class="btn" href="tel:${business.phoneTel}">Call to arrange a visit</a>
             <a class="btn btn-secondary" href="${business.mapsUrl}">Get directions</a>
           </div>
         </div>
@@ -416,15 +485,9 @@ function homePage() {
 }
 
 function collectionsIndex() {
-  const list = collections
-    .map(
-      (item) => `<li><a href="/collections/${item.slug}/"><span class="item-title">${esc(item.name)}</span><span class="item-copy">${esc(item.short)}</span></a></li>`
-    )
-    .join("");
-  const roomSection = (id, title, slugs) => {
+  const roomSection = (id, title) => {
     const links = collections
-      .filter((item) => slugs.includes(item.slug) || item.rooms.includes(id))
-      .filter((item, index, arr) => arr.findIndex((other) => other.slug === item.slug) === index)
+      .filter((item) => item.rooms.includes(id))
       .map((item) => `<li><a href="/collections/${item.slug}/">${esc(item.name)}</a></li>`)
       .join("");
     return `<section class="room-block" id="${id}"><h2>${title}</h2><ul>${links}</ul></section>`;
@@ -444,10 +507,12 @@ function collectionsIndex() {
     </section>
     <section class="section-tight">
       <div class="wrap">
-        <ul class="range-list">${list}</ul>
-        ${roomSection("bathroom", "Bathroom", [])}
-        ${roomSection("kitchen", "Kitchen", ["kitchen-sinks-and-laundry", "tapware-and-mixers"])}
-        ${roomSection("laundry", "Laundry", ["kitchen-sinks-and-laundry", "tapware-and-mixers", "wastes-and-floor-grates"])}
+        ${rangeIndex(collections, { preview: true })}
+        <div class="room-index">
+          ${roomSection("bathroom", "Bathroom")}
+          ${roomSection("kitchen", "Kitchen")}
+          ${roomSection("laundry", "Laundry")}
+        </div>
       </div>
     </section>
   `;
@@ -467,11 +532,22 @@ function collectionsIndex() {
 function collectionPage(item) {
   const photos = item.images.length
     ? `<div class="product-spread">${item.images
-        .map((image) => figure(image.id, { role: image.role, sizes: image.role === "small" ? "16rem" : "(min-width: 768px) 40vw, 90vw" }))
+        .map((image) =>
+          figure(image.id, {
+            role: image.role,
+            range: item.slug,
+            room: defaultRoom(item),
+            sizes: "(min-width: 768px) 28vw, 90vw",
+          })
+        )
         .join("")}</div>`
-    : `<div class="typographic-panel"><ul class="range-contents">${(item.contents || [item.name])
-        .map((entry) => `<li>${esc(entry)}</li>`)
-        .join("")}</ul></div>`;
+    : `<div class="showroom-index">
+        <p class="showroom-index-label">Available in the showroom</p>
+        <ul class="range-contents">${(item.contents || [item.name])
+          .map((entry) => `<li>${esc(entry)}</li>`)
+          .join("")}</ul>
+        <p>This range can be viewed in the Epping showroom. Call <a href="tel:${business.phoneTel}">${business.phoneDisplay}</a> to discuss the pieces for your project.</p>
+      </div>`;
   const finishLinks = item.finishes.length
     ? `<p>Related finishes: ${item.finishes
         .map((slug) => {
@@ -536,11 +612,6 @@ function collectionPage(item) {
 }
 
 function finishesIndex() {
-  const rows = finishes
-    .map(
-      (item) => `<li><a class="finish-row" href="/finishes/${item.slug}/"><span class="swatch swatch-${item.slug}" aria-hidden="true"></span><span><span class="item-title">${esc(item.name)}</span><span class="item-copy">${esc(item.summary)}</span><span class="indicative">Indicative tone. See the finish in the showroom.</span></span></a></li>`
-    )
-    .join("");
   const body = `
     <section class="page-hero">
       <div class="wrap">
@@ -551,7 +622,7 @@ function finishesIndex() {
     </section>
     <section class="section-tight">
       <div class="wrap">
-        <ul class="finish-list">${rows}</ul>
+        <ul class="finish-list">${finishes.map((item) => finishRow(item)).join("")}</ul>
       </div>
     </section>
     ${answersBlock(["finishes"])}
@@ -572,7 +643,7 @@ function finishesIndex() {
 function finishPage(item) {
   const photos = item.images.length
     ? `<div class="product-spread">${item.images.map((id) => figure(id, { role: "lead" })).join("")}</div>`
-    : `<div class="typographic-panel finish-specimen"><span class="swatch swatch-lg swatch-${item.slug}" aria-hidden="true"></span><p class="indicative">Indicative tone. See the finish in the showroom.</p></div>`;
+    : `<div class="showroom-index finish-specimen"><p class="showroom-index-label">${esc(item.name)}</p><p>No dedicated photograph is published for this finish. See ${esc(item.name)} in the showroom. Availability varies by product.</p></div>`;
   const related = item.related
     .map((entry) => `<li><a href="${entry.href}">${esc(entry.text)}</a></li>`)
     .join("");
@@ -625,11 +696,7 @@ function finishPage(item) {
 }
 
 function cataloguePage() {
-  const chapters = collections
-    .map(
-      (item) => `<li><a href="/collections/${item.slug}/"><span class="item-title">${esc(item.name)}</span><span class="item-copy">${esc(item.short)}</span></a></li>`
-    )
-    .join("");
+  const chapters = rangeIndex(collections);
   const body = `
     <section class="page-hero">
       <div class="wrap">
@@ -645,7 +712,7 @@ function cataloguePage() {
     <section class="section-tight">
       <div class="wrap">
         <h2>Catalogue contents</h2>
-        <ul class="range-list">${chapters}</ul>
+        ${chapters}
       </div>
     </section>
     ${answersBlock(["catalogue"])}
@@ -663,18 +730,16 @@ function cataloguePage() {
 }
 
 function showroomPage() {
-  const suburbs = nearbySuburbs.join(", ");
   const body = `
     <section class="page-hero">
       <div class="wrap">
         ${crumbs([{ href: "/", label: "Home" }, { label: "Showroom" }])}
         <h1>Visit The Daman Home Centre.</h1>
         <p class="lede">${esc(business.addressLine)}</p>
-        <p><a href="tel:${business.phoneTel}">${business.phoneDisplay}</a></p>
         <p>${esc(business.appointment)}</p>
         <div class="action-row">
-          <a class="btn" href="${business.mapsUrl}">Get directions</a>
-          <a class="btn btn-secondary" href="tel:${business.phoneTel}">Call ${business.phoneDisplay}</a>
+          <a class="btn" href="tel:${business.phoneTel}">Call to arrange a visit</a>
+          <a class="btn btn-secondary" href="${business.mapsUrl}">Get directions</a>
         </div>
       </div>
     </section>
@@ -683,7 +748,7 @@ function showroomPage() {
         <div>
           <h2>Preparing for a visit</h2>
           <p>Prepare a fixture schedule by room, note preferred finishes, and call before arriving. You may also bring room measurements or inspiration images to help discuss the project.</p>
-          <p>The showroom is in Epping, in northern Melbourne, near ${esc(suburbs)}.</p>
+          <p>The showroom is in Epping, in northern Melbourne, near Wollert, Craigieburn, Mernda and South Morang.</p>
         </div>
         <div>
           <h2>Ask before you visit</h2>
@@ -708,7 +773,7 @@ function showroomPage() {
         </div>
       </div>
     </section>
-    ${answersBlock(["where"])}
+    ${answersBlock(["where", "schedule"])}
   `;
   return layout({
     ...pages.showroom,

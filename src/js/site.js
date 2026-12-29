@@ -651,6 +651,22 @@ function bindMenu() {
   });
 }
 
+function bindRangePreview() {
+  const index = $("[data-range-index]");
+  if (!index) return;
+  const frames = $all("[data-preview-frame]", index);
+  const show = (key) => {
+    frames.forEach((frame) => {
+      frame.classList.toggle("is-active", frame.dataset.previewFrame === key);
+    });
+  };
+  $all("[data-preview]", index).forEach((link) => {
+    const activate = () => show(link.dataset.preview || "none");
+    link.addEventListener("mouseenter", activate);
+    link.addEventListener("focus", activate);
+  });
+}
+
 function bindPlannerActions() {
   $("#print-schedule")?.addEventListener("click", () => window.print());
   $("#copy-schedule")?.addEventListener("click", () => copySummary());
@@ -665,4 +681,5 @@ bindMenu();
 bindAddForms();
 bindPersonalFields();
 bindPlannerActions();
+bindRangePreview();
 renderPlanner();

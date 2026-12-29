@@ -85,46 +85,49 @@ for (const width of widths) {
   }
 }
 
-for (const size of [
-  { name: "mobile", width: 390, height: 844 },
-  { name: "desktop", width: 1440, height: 900 },
-]) {
-  await page.setViewportSize({ width: size.width, height: size.height });
-  for (const [name, route] of pages) {
-    await page.goto(base + route, { waitUntil: "networkidle" });
-    await page.screenshot({
-      path: path.join(outDir, `${name}_${size.name}.png`),
-      fullPage: true,
-    });
-  }
+const reviewShots = [
+  ["polish_home_desktop", "/", 1440, 900],
+  ["polish_home_mobile", "/", 390, 844],
+  ["polish_collections_desktop", "/collections/", 1440, 900],
+  ["polish_tapware_desktop", "/collections/tapware-and-mixers/", 1440, 900],
+  ["polish_vanities_desktop", "/collections/vanities/", 1440, 900],
+  ["polish_finishes_desktop", "/finishes/", 1440, 900],
+  ["polish_showroom_desktop", "/showroom/", 1440, 900],
+  ["polish_showroom_mobile", "/showroom/", 390, 844],
+];
+for (const [name, route, width, height] of reviewShots) {
+  await page.setViewportSize({ width, height });
+  await page.goto(base + route, { waitUntil: "networkidle" });
+  await page.screenshot({
+    path: path.join(outDir, `${name}.png`),
+    fullPage: true,
+  });
 }
 
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(base + "/", { waitUntil: "networkidle" });
 await page.getByRole("button", { name: "Menu" }).click();
-await page.screenshot({ path: path.join(outDir, "mobile_menu_390.png") });
 await page.keyboard.press("Escape");
 const menuExpanded = await page.getByRole("button", { name: "Menu" }).getAttribute("aria-expanded");
 report.checks.push(`escape closes menu: ${menuExpanded === "false"}`);
 
 await page.keyboard.press("Tab");
-await page.screenshot({ path: path.join(outDir, "keyboard_focus_390.png") });
 
 await page.setViewportSize({ width: 1440, height: 900 });
 await page.goto(base + "/", { waitUntil: "networkidle" });
 await page.keyboard.press("Tab");
-await page.screenshot({ path: path.join(outDir, "keyboard_focus_1440.png") });
 
 await page.goto(base + "/collections/tapware-and-mixers/", { waitUntil: "networkidle" });
+await page.locator(".card-add").first().getByRole("button", { name: "+ Add to schedule" }).click();
+const cardCount = await page.locator("[data-schedule-count]").first().textContent();
+report.checks.push(`card add updates counter: ${cardCount}`);
 await page.getByRole("button", { name: "Add to fixture schedule" }).click();
 await page.goto(base + "/finishes/matte-black/", { waitUntil: "networkidle" });
 await page.getByRole("button", { name: "Add this finish to fixture schedule" }).click();
 await page.goto(base + "/contact/", { waitUntil: "networkidle" });
 const count = await page.locator("[data-schedule-count]").first().textContent();
-report.checks.push(`header count after adds: ${count}`);
-await page.screenshot({ path: path.join(outDir, "contact_populated_desktop.png"), fullPage: true });
+report.checks.push(`header count after adds: ${count === "3"}`);
 await page.setViewportSize({ width: 390, height: 844 });
-await page.screenshot({ path: path.join(outDir, "contact_populated_mobile.png"), fullPage: true });
 
 await page.getByRole("button", { name: "Copy summary" }).click();
 await page.waitForTimeout(250);
@@ -133,7 +136,6 @@ report.checks.push(`copy status: ${copyStatus}`);
 
 await page.emulateMedia({ media: "print" });
 await page.setViewportSize({ width: 794, height: 1123 });
-await page.screenshot({ path: path.join(outDir, "print_proof_a4.png"), fullPage: true });
 await page.emulateMedia({ media: "screen" });
 
 await page.getByRole("button", { name: /Remove / }).first().click();
@@ -186,9 +188,6 @@ for (const route of ["/", "/collections/", "/contact/", "/showroom/"]) {
   await overflowCheck(zoomPage, `${route}@200zoom-1440`);
 }
 await zoomPage.goto(base + "/", { waitUntil: "networkidle" });
-await zoomPage.screenshot({
-  path: path.join(outDir, "home_200zoom_1440.png"),
-});
 await zoomContext.close();
 
 const largeTextContext = await browser.newContext({
@@ -201,9 +200,6 @@ await largeTextPage.evaluate(() => {
   document.documentElement.style.fontSize = "200%";
 });
 await overflowCheck(largeTextPage, "home@large-text-390");
-await largeTextPage.screenshot({
-  path: path.join(outDir, "home_large_text_390.png"),
-});
 await largeTextContext.close();
 
 const motionContext = await browser.newContext({
@@ -243,10 +239,6 @@ const noJs = await noJsPage.evaluate(() => {
 report.checks.push(
   `no-js contact fallback: formHidden=${noJs.formHidden}, panel=${noJs.panelVisible}, phone=${noJs.phone}, address=${noJs.address}`
 );
-await noJsPage.screenshot({
-  path: path.join(outDir, "contact_nojs_mobile.png"),
-  fullPage: true,
-});
 await noJsContext.close();
 
 await browser.close();
