@@ -1,0 +1,288 @@
+{
+  "logos": [
+    {
+      "source": "logos/daman-home-centre-logo-horizontal-transparent.png",
+      "output": "dist/assets/logos/daman-home-centre-logo-horizontal.png",
+      "dimensions": "1830x548 source, 640px wide web copy",
+      "placement": "Header, footer, print",
+      "alt": "Empty alt with accessible name on the home link; print view uses the brand name",
+      "sourceNote": "Official Home Centre artwork"
+    },
+    {
+      "source": "logos/daman-home-centre-logo-stacked-transparent.png",
+      "output": "dist/assets/logos/daman-home-centre-logo-stacked.png and dist/assets/og-image.png",
+      "dimensions": "1199x1019 source",
+      "placement": "Social preview image and structured data logo",
+      "alt": "Used on the generated social image on basalt",
+      "sourceNote": "Official Home Centre artwork"
+    }
+  ],
+  "products": [
+    {
+      "source": "products/matte-black-basin-mixer.jpg",
+      "output": "dist/assets/products/matte-black-basin-mixer-*.webp",
+      "dimensions": {
+        "width": 1172,
+        "height": 1600,
+        "widths": [
+          480,
+          800,
+          1172
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "Matte black basin mixer with a tall body and flat lever handle",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/black-stone-kitchen-sink.jpg",
+      "output": "dist/assets/products/black-stone-kitchen-sink-*.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1168,
+        "widths": [
+          480,
+          800,
+          1200,
+          1600
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "Black stone kitchen sink with a single bowl and tap hole",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/brushed-gold-basin-mixer.jpg",
+      "output": "dist/assets/products/brushed-gold-basin-mixer-*.webp",
+      "dimensions": {
+        "width": 1600,
+        "height": 1449,
+        "widths": [
+          480,
+          800,
+          1200,
+          1600
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "Basin mixer with a rectangular spout and flat lever handle",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/brushed-gold-toilet-brush-holder.jpg",
+      "output": "dist/assets/products/brushed-gold-toilet-brush-holder-*.webp",
+      "dimensions": {
+        "width": 846,
+        "height": 1600,
+        "widths": [
+          480,
+          800,
+          846
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "Toilet brush holder with a gold-tone stem, shelf and frosted cup",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/gunmetal-tumbler-holder-small.jpg",
+      "output": "dist/assets/products/gunmetal-tumbler-holder-small-*.webp",
+      "dimensions": {
+        "width": 355,
+        "height": 321,
+        "widths": [
+          355
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "Tumbler holder with a frosted cup on a wall shelf",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/heated-towel-rail.jpg",
+      "output": "dist/assets/products/heated-towel-rail-*.webp",
+      "dimensions": {
+        "width": 615,
+        "height": 706,
+        "widths": [
+          480,
+          615
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "Heated towel rail with horizontal bars and a small control panel",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/fluted-basin.jpg",
+      "output": "dist/assets/products/fluted-basin-*.webp",
+      "dimensions": {
+        "width": 577,
+        "height": 410,
+        "widths": [
+          480,
+          577
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "White rectangular basin with fluted sides on a stone benchtop",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/oval-led-mirror.jpg",
+      "output": "dist/assets/products/oval-led-mirror-*.webp",
+      "dimensions": {
+        "width": 587,
+        "height": 770,
+        "widths": [
+          480,
+          587
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "Oval LED mirror with touch controls, reflecting a bathroom wall",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/matte-black-shower-rail.jpg",
+      "output": "dist/assets/products/matte-black-shower-rail-*.webp",
+      "dimensions": {
+        "width": 598,
+        "height": 1600,
+        "widths": [
+          480,
+          598
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "Matte black shower rail with overhead rose, hand shower and hose",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/frameless-shower-screen-small.jpg",
+      "output": "dist/assets/products/frameless-shower-screen-small-*.webp",
+      "dimensions": {
+        "width": 403,
+        "height": 543,
+        "widths": [
+          403
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "Frameless glass shower screen with metal hinges and a handle",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/pull-out-kitchen-mixer.jpg",
+      "output": "dist/assets/products/pull-out-kitchen-mixer-*.webp",
+      "dimensions": {
+        "width": 923,
+        "height": 1600,
+        "widths": [
+          480,
+          800,
+          923
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "Pull-out kitchen mixer with a high curved spout and lever handle",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/stainless-steel-sink.jpg",
+      "output": "dist/assets/products/stainless-steel-sink-*.webp",
+      "dimensions": {
+        "width": 618,
+        "height": 663,
+        "widths": [
+          480,
+          618
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "Stainless steel kitchen sink with a single bowl, viewed from above",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/double-bowl-butler-sink.jpg",
+      "output": "dist/assets/products/double-bowl-butler-sink-*.webp",
+      "dimensions": {
+        "width": 773,
+        "height": 609,
+        "widths": [
+          480,
+          773
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "White double-bowl butler sink with an apron front",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/laundry-tub.jpg",
+      "output": "dist/assets/products/laundry-tub-*.webp",
+      "dimensions": {
+        "width": 607,
+        "height": 550,
+        "widths": [
+          480,
+          607
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "Laundry tub with an integrated cabinet and tap",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/rimless-toilet-suite.jpg",
+      "output": "dist/assets/products/rimless-toilet-suite-*.webp",
+      "dimensions": {
+        "width": 1492,
+        "height": 1600,
+        "widths": [
+          480,
+          800,
+          1200,
+          1492
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "White rimless toilet suite with a closed seat and cistern",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/freestanding-bath.jpg",
+      "output": "dist/assets/products/freestanding-bath-*.webp",
+      "dimensions": {
+        "width": 768,
+        "height": 514,
+        "widths": [
+          480,
+          768
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "White freestanding bath with softly curved sides",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    },
+    {
+      "source": "products/accessible-grab-bar.jpg",
+      "output": "dist/assets/products/accessible-grab-bar-*.webp",
+      "dimensions": {
+        "width": 676,
+        "height": 450,
+        "widths": [
+          480,
+          676
+        ]
+      },
+      "placement": "Collection, finish or home pages as assigned in the brief",
+      "alt": "Stainless steel grab bar with angled ends and wall mounts",
+      "sourceNote": "Images from the supplied Home Centre catalogue"
+    }
+  ],
+  "discrepancies": [
+    "products/brushed-gold-basin-mixer.jpg appears silver. It is used only on the tapware page and captioned neutrally as Basin mixer. It is not used on a finish page.",
+    "products/gunmetal-tumbler-holder-small.jpg appears silver. It is used only as a small supporting image on bathroom accessories and captioned Tumbler holder. It is not used on a finish page."
+  ]
+}

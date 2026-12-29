@@ -1,0 +1,18 @@
+{
+  "name": "daman-home-centre-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Staging website for The Daman Home Centre",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "serve": "node scripts/serve.mjs",
+    "preview": "npm run build && npm run check && npm run serve",
+    "qa": "node scripts/qa.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
+}
